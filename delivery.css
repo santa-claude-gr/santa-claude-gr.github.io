@@ -40,3 +40,40 @@
 #log .done { background: var(--highlight); }
 #log .done .box path { visibility: visible; }
 #log .done .state { color: #24492f; font-weight: 700; }
+
+/* Phones: one column, with the counters right above the map; the same query as in style.css */
+@media (max-width: 899.98px), (max-height: 500px) {
+  #delivery-screen { display: flex; flex-direction: column; gap: .75rem; padding: 1rem .75rem; }
+  #delivery-screen .page { display: contents; }
+  .title { order: 1; }
+  #go { order: 2; }
+  .stats { order: 3; }
+  .map { order: 4; }
+  .co2 { order: 5; }
+  #log { order: 6; }
+
+  .map { flex: none; aspect-ratio: 3 / 2; max-height: 65vh; margin: 0; }
+  .map .sign { transform: scale(1.6); transform-origin: 0 6px; }
+
+  .co2 { grid-template-columns: 1fr; gap: .75rem; padding: 1rem; }
+  .co2 h2 { font-size: 1.2rem; }
+  .co2 em { font-size: .9rem; }
+  .saved p { font-size: 1.2rem; }
+  .saved b { font-size: 2.6rem; }
+  .row { grid-template-columns: 1fr 5rem; row-gap: .2rem; font-size: 1rem; }
+  .row > span { grid-column: 1 / -1; }
+  .row i { height: 1.4rem; }
+  #assume { font-size: 1rem; white-space: normal; }
+
+  #go { height: 3.25rem; font-size: 1.25rem; }
+  .stats { grid-template-columns: 1.2fr 1fr 1fr; margin: 0; }
+  .stats dd { font-size: 2.2rem; }
+  .stats small { font-size: 1rem; }
+  .stats dt { font-size: .85rem; }
+
+  #log { display: block; }
+  #log li { grid-template-columns: 1.8rem 2.6rem 1fr auto; padding: .4rem .2rem; font-size: 1rem; }
+  #log .art { width: 2.2rem; height: 2.2rem; }
+  #log .box { width: 1.4rem; height: 1.4rem; }
+  #log b { font-size: 1.1rem; }
+}

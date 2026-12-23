@@ -81,8 +81,8 @@ $("houses").innerHTML = HOUSES.map(h => `<g transform="translate(${h.x} ${h.y})"
   <rect x="-38" y="-52" width="76" height="52" fill="${h.wall}"/><rect x="16" y="-90" width="12" height="26" fill="#B5613C"/>
   <path d="M-48-50L0-88L48-50z" fill="#C06B45"/><path d="M-8 0v-26q8-10 16 0V0z" fill="#4A6580"/>
   <g class="win" stroke-width="2"><rect x="-30" y="-40" width="14" height="14"/><rect x="16" y="-40" width="14" height="14"/></g>
-  <rect x="-46" y="6" width="92" height="34" rx="8" fill="#FBF4E3" stroke-width="2"/></g>
-  <text class="name" x="${h.x}" y="${h.y + 31}">${h.name}</text>`).join("");
+  <g class="sign"><rect x="-46" y="6" width="92" height="34" rx="8" fill="#FBF4E3" stroke-width="2"/>
+  <text class="name" y="31" stroke="none">${h.name}</text></g></g>`).join("");
 $("parcels").innerHTML = HOUSES.map(h => `<g><use href="#${h.art}" x="-24" y="-46" width="48" height="48"/></g>`).join("");
 $("drones").innerHTML = HOUSES.map(() => `<g>${droneSvg}</g>`).join("");
 $("log").innerHTML = HOUSES.map(h => `<li><svg class="box" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M6 12l5 5L19 6"/></svg><svg class="art" aria-hidden="true"><use href="#${h.art}"/></svg><span><b>${h.name}</b>${h.gift}</span><span class="state"></span></li>`).join("");

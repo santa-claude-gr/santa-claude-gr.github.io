@@ -189,6 +189,7 @@ children.forEach((child, index) => {
 
 function showAnalysis(child, rank) {
   analysis.innerHTML = `
+    <button type="button" class="back">Back to the list</button>
     <header class="child ${side(child)}">
       <div>
         <h2>${child.name}</h2>
@@ -242,4 +243,15 @@ function showAnalysis(child, rank) {
     </section>`;
   const words = analysis.querySelectorAll(".word");
   words.forEach((word, i) => word.style.setProperty("--at", i / words.length));
+
+  // On a phone the analysis is below the list. On a large screen the button is
+  // not displayed, so focusing it and scrolling to it do nothing.
+  const back = analysis.querySelector(".back");
+  back.addEventListener("click", () => {
+    const row = ranking.querySelector("[aria-current]");
+    row.focus({ preventScroll: true });
+    row.scrollIntoView({ block: "center" });
+  });
+  back.focus({ preventScroll: true });
+  back.scrollIntoView();
 }
