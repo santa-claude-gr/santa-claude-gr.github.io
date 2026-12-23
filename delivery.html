@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Claude: Delivery</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="delivery.css">
+</head>
+<body>
+<!-- Gift drawings, the same as in index.html -->
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <symbol id="art-ticket" viewBox="0 0 100 100">
+    <g transform="rotate(-9 50 50)">
+      <path class="gold" d="M6 26h88v15a9 9 0 0 0 0 18v15H6V59a9 9 0 0 0 0-18z"/>
+      <path class="line thin" d="M18 33h64M18 67h64"/>
+      <path class="ribbon-line" d="M50 50c-7-10-22-12-22 0s15 10 22 0 22-12 22 0-15 10-22 0z"/>
+    </g>
+  </symbol>
+  <symbol id="art-kite" viewBox="0 0 100 100">
+    <path class="line" d="M42 66q-14 8-4 16t-12 14"/>
+    <path class="gold" d="M29 78l-9 3 4 7zM41 82l10-2-3 8z"/>
+    <path class="red" d="M62 6l26 28-46 32L30 26z"/>
+    <path class="paper" d="M62 6l-10 33L30 26z"/>
+    <path class="paper" d="M88 34L42 66l10-27z"/>
+    <path class="line" d="M62 6L42 66M30 26l58 8"/>
+  </symbol>
+  <symbol id="art-coal" viewBox="0 0 100 100">
+    <path class="coal" d="M8 68l8-24 20-14 26-3 21 13 11 25-10 20-28 9-32-3z"/>
+    <path class="coal-light" d="M36 30l26-3 5 18-23 7zM16 44l20-14 8 22-16 13z"/>
+    <path class="coal-line" d="M28 65l-4 26M44 52l12 20 28-32M56 72l-4 21M56 72l28 13M28 65l28 7M67 45l-5-18"/>
+    <path class="red" d="M50 28C41 10 24 9 25 19c1 8 14 10 25 9zM50 28C59 10 76 9 75 19c-1 8-14 10-25 9z"/>
+    <circle class="red" cx="50" cy="27" r="5"/>
+  </symbol>
+  <symbol id="art-teddy" viewBox="0 0 100 100">
+    <circle class="wood" cx="29" cy="16" r="10"/><circle class="wood" cx="71" cy="16" r="10"/>
+    <ellipse class="wood" cx="22" cy="60" rx="9" ry="14" transform="rotate(25 22 60)"/>
+    <ellipse class="wood" cx="78" cy="60" rx="9" ry="14" transform="rotate(-25 78 60)"/>
+    <ellipse class="wood" cx="50" cy="70" rx="25" ry="24"/>
+    <ellipse class="kraft" cx="50" cy="73" rx="14" ry="14"/>
+    <circle class="wood" cx="30" cy="90" r="9"/><circle class="wood" cx="70" cy="90" r="9"/>
+    <ellipse class="wood" cx="50" cy="29" rx="27" ry="23"/>
+    <ellipse class="kraft" cx="50" cy="37" rx="12" ry="9"/>
+    <circle class="ink-dot" cx="40" cy="25" r="3"/><circle class="ink-dot" cx="60" cy="25" r="3"/>
+    <path class="ink-dot" d="M45 33h10l-5 5z"/>
+    <path class="red" d="M50 55L30 45v20zM50 55l20-10v20z"/><circle class="red" cx="50" cy="55" r="5"/>
+  </symbol>
+  <symbol id="art-train" viewBox="0 0 100 100">
+    <path class="blue" d="M56 28h32v44H56z"/><path class="red" d="M50 18h44v11H50z"/><path class="paper" d="M64 37h16v14H64z"/>
+    <path class="green" d="M12 44h44v28H12z"/><path class="red" d="M20 24h14v20H20zM16 17h22v8H16z"/>
+    <path class="wood" d="M6 70h86v8H6z"/>
+    <circle class="gold" cx="24" cy="81" r="10"/><circle class="gold" cx="47" cy="81" r="10"/><circle class="gold" cx="76" cy="78" r="14"/>
+  </symbol>
+  <symbol id="art-football" viewBox="0 0 100 100">
+    <circle class="paper" cx="50" cy="50" r="42"/>
+    <path class="coal" d="M50 33l17 12-6 20H39l-6-20zM38 10q12-4 24 0l-12 9zM9 42l12 2-3 17-7 4q-4-11-2-23zM91 42l-12 2 3 17 7 4q4-11 2-23zM30 85l4-10 13 13-3 4q-8-1-14-7zM70 85l-4-10-13 13 3 4q8-1 14-7z"/>
+    <path class="line" d="M50 33V19M67 45l12-1M61 65l5 10M39 65l-5 10M33 45l-12-1"/>
+  </symbol>
+  <symbol id="art-tambourine" viewBox="0 0 100 100">
+    <circle class="wood" cx="50" cy="50" r="42"/><circle class="paper" cx="50" cy="50" r="31"/>
+    <g><circle class="gold" cx="50" cy="13" r="8"/><circle class="gold" cx="85" cy="39" r="8"/><circle class="gold" cx="72" cy="80" r="8"/><circle class="gold" cx="28" cy="80" r="8"/><circle class="gold" cx="15" cy="39" r="8"/></g>
+    <path class="line thin" d="M36 46q8-12 20-12"/>
+  </symbol>
+  <symbol id="art-sock" viewBox="0 0 100 100">
+    <g id="sock"><path class="green" d="M40 18h28v44c0 12-6 16-16 20l-18 8c-14 5-26-10-13-18l15-10c3-2 4-5 4-9z"/><path class="paper" d="M37 8h34v14H37z"/><path class="ribbon-line" d="M42 36h24M42 48h24"/></g>
+    <use href="#sock" x="24" y="4"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <p class="brand">Santa Claude</p>
+  <nav>
+    <a href="index.html">The List</a>
+    <a href="delivery.html" aria-current="page">Delivery</a>
+  </nav>
+</header>
+
+<main class="book" id="delivery-screen">
+<section class="page" aria-labelledby="title">
+  <header class="title"><h1 id="title">The Christmas Eve Delivery</h1></header>
+  <section class="map" aria-label="Map of Athens">
+    <svg viewBox="0 0 1200 720" role="img" aria-label="Storybook map of Athens with eight houses, the sleigh and its drones">
+      <rect x="-600" y="-400" width="2400" height="1500" fill="#D9E0DC"/>
+      <circle cx="1010" cy="210" r="46" fill="#F9EFCF" stroke="#3B2A1E" stroke-width="2"/>
+      <g fill="#F4E8CF" stroke="#3B2A1E" stroke-width="1.5" stroke-opacity=".5">
+        <path d="M150 250q10-34 44-26q18-30 50-8q36-6 36 34z"/>
+        <path d="M830 285q8-26 34-20q16-24 42-6q30-4 30 26z"/>
+      </g>
+      <g stroke="#3B2A1E" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M-600 420H-10Q130 290 300 390T640 380T960 370T1210 350H1800V1100H-600z" fill="#C3CCB4"/>
+        <path d="M400 440L455 338Q480 322 520 324L700 322Q745 324 762 346L820 440z" fill="#D8C298"/>
+        <path d="M470 372l22 14M700 356l28 22M560 352l-14 22M640 360l10 20" fill="none" stroke-width="2" stroke-opacity=".5"/>
+        <g fill="#F7EEDA">
+          <path d="M500 312H720V324H500z"/>
+          <path d="M508 304H712V312H508z"/>
+          <path d="M516 244h14v60h-14zM546 244h14v60h-14zM576 244h14v60h-14zM606 244h14v60h-14zM636 244h14v60h-14zM666 244h14v60h-14zM692 244h14v60h-14z"/>
+          <path d="M506 230H716V244H506z"/>
+          <path d="M502 230L611 190L720 230z"/>
+        </g>
+        <path d="M-600 480H-10Q200 390 440 450T860 440T1210 430H1800V1100H-600z" fill="#B5C29A"/>
+        <path d="M-600 590H-10Q220 520 480 575T900 560T1210 540H1800V1100H-600z" fill="#A3B486"/>
+      </g>
+      <g id="trees" stroke="#3B2A1E" stroke-width="2" fill="#5F7F5E"></g>
+      <g id="houses"></g>
+      <g id="parcels"></g>
+      <g id="sleigh" stroke="#3B2A1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-92 6l-34-8M-92 16l-46 0M-92 26l-30 8" stroke="#8A6414" stroke-width="4" fill="none"/>
+        <path d="M-84 48H70Q98 46 96 26" fill="none" stroke="#8A6414" stroke-width="5"/>
+        <path d="M-50 34v14M40 34v14" stroke-width="4"/>
+        <path d="M-34-10q4-34 28-34t28 34z" fill="#A32A2A"/>
+        <circle cx="-4" cy="-42" r="14" fill="#F0CFB0"/>
+        <path d="M-18-38q14 34 28 0q-14 8-28 0z" fill="#fff"/>
+        <path d="M-19-48q12-26 30-16q-22 0-26 12" fill="#A32A2A"/>
+        <path d="M-20-50h30v7h-30z" fill="#fff"/>
+        <path d="M-94-22Q-90 36-40 36H46Q92 34 104 2Q60-14 34-10H-56Q-70-10-74-26z" fill="#A32A2A"/>
+        <path d="M22-10Q40-46 76-6Q50-12 22-10z" fill="#BFD3DC"/>
+        <path d="M-72 12H84" stroke="#E9C46A" stroke-width="5"/>
+        <path d="M-30 36h50l-8 10h-34z" fill="#4A6580"/>
+      </g>
+      <g id="drones"></g>
+    </svg>
+  </section>
+
+  <section class="co2 panel" aria-label="CO2 comparison">
+    <div class="saved">
+      <h2>CO<sub>2</sub> saved <em>Simulation</em></h2>
+      <p><b id="saved">0.0</b> kg</p>
+    </div>
+    <div class="bars">
+      <div class="row"><span>Sleigh to every house</span><i><u id="barSleigh"></u></i><strong><span id="kgSleigh">0.0</span> kg</strong></div>
+      <div class="row"><span>One pass plus drones</span><i><u id="barDrones"></u></i><strong><span id="kgDrones">0.0</span> kg</strong></div>
+      <p id="assume"></p>
+    </div>
+  </section>
+</section>
+
+  <section class="page" aria-label="Delivery run">
+    <button id="go" type="button">Engage the Reindeers</button>
+    <dl class="stats">
+      <div><dt>Drones launched</dt><dd id="launched">0</dd></div>
+      <div><dt>In the air</dt><dd id="air">0</dd></div>
+      <div><dt>Delivered</dt><dd><span id="delivered">0</span><small> of 8</small></dd></div>
+    </dl>
+    <ol id="log" aria-label="Delivery log"></ol>
+  </section>
+</main>
+<script src="delivery.js"></script>
+</body>
+</html>
